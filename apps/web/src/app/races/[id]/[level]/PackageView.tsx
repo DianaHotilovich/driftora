@@ -9,7 +9,7 @@ import { offers, race, suggest } from '@/lib/data';
 import { StaySearch } from '@/components/StaySearch';
 import { save } from '@/lib/store';
 
-/** The package is shown as a paddock pass: the trip already looks like the thing you will hold at the gate. */
+/** The trip plan is shown as a paddock pass: the trip already looks like the thing you will hold at the gate. */
 export default function PackageView({ id, level }: { id: string; level: string }) {
   const { t, lang, rates } = useApp();
   const router = useRouter();
@@ -84,6 +84,7 @@ export default function PackageView({ id, level }: { id: string; level: string }
           {s.missing.length > 0 && (
             <div className="note"><b>{t.missing}: {s.missing.map((m) => t[m]).join(', ')}.</b> {t.missingHelp} <a href={r.officialTicketsUrl} target="_blank" rel="noreferrer">{t.officialTickets}</a></div>
           )}
+          <p className="small muted">{t.separate}</p>
           <StaySearch city={r.city} raceDate={r.date} guests={people} />
           <div className="bottom">
             <button className="btn" onClick={goPay}>{t.toPayment}</button>

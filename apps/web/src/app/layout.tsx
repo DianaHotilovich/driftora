@@ -10,18 +10,18 @@ import './globals.css';
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dianahotilovich.github.io';
-const DESCRIPTION = 'Bilet, nocleg i dojazd na każdy wyścig F1 2027 – w jednym planie, w Twojej walucie. Ticket, stay and travel for every 2027 Grand Prix.';
+const DESCRIPTION = 'Bilet, nocleg i dojazd na wyścigi sezonu 2027 – w jednym planie, w Twojej walucie. Nieoficjalny planer. Ticket, stay and travel for 2027 races in one plan. Unofficial planner.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: 'Driftora – cały wyjazd na Grand Prix w jednym miejscu',
+  title: 'Driftora – cały wyjazd na wyścig w jednym miejscu',
   description: DESCRIPTION,
   manifest: `${BASE}/manifest.json`,
   icons: { icon: [{ url: `${BASE}/favicon.ico` }, { url: `${BASE}/icon-192.png`, type: 'image/png', sizes: '192x192' }], apple: `${BASE}/apple-touch-icon.png` },
   openGraph: {
     type: 'website', siteName: 'Driftora', locale: 'pl_PL', url: `${BASE}/`,
-    title: 'Driftora – cały wyjazd na Grand Prix w jednym miejscu', description: DESCRIPTION,
-    images: [{ url: `${BASE}/og.png`, width: 1200, height: 630, alt: 'Driftora – przepustka na Grand Prix Węgier' }],
+    title: 'Driftora – cały wyjazd na wyścig w jednym miejscu', description: DESCRIPTION,
+    images: [{ url: `${BASE}/og.png`, width: 1200, height: 630, alt: 'Driftora – plan wyjazdu na wyścig na Węgrzech' }],
   },
   twitter: { card: 'summary_large_image', title: 'Driftora', description: DESCRIPTION, images: [`${BASE}/og.png`] },
 };

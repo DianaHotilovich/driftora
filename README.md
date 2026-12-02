@@ -2,9 +2,9 @@
 
 **Live demo: https://dianahotilovich.github.io/driftora/**
 
-**Plan a whole Formula 1 Grand Prix trip in one place: ticket, stay and getting there, matched to your budget, in your currency and language.**
+**Plan a whole race trip in one place (unofficial, fan-made planner): ticket, stay and getting there, matched to your budget, in your currency and language.**
 
-Driftora is a portfolio and university project (VIZJA, *Zarządzanie projektem produktu cyfrowego*, 2026). It covers the full 2027 F1 calendar (24 races), three budget levels, real sourced offers, flexible payments and offline country guides for the race weekend.
+Driftora is a portfolio and university project (VIZJA, *Zarządzanie projektem produktu cyfrowego*, 2026). It covers the full 2027 race calendar (24 races), three budget levels, real sourced offers and offline country guides for the race weekend.
 
 ![Web app screens](docs/web-screens.png)
 
@@ -13,10 +13,11 @@ Driftora is a portfolio and university project (VIZJA, *Zarządzanie projektem p
 | Feature | Web | Mobile | API |
 |---|---|---|---|
 | 2027 calendar with "uncertain" races flagged | yes | yes | `GET /api/races` |
-| Budget / Standard / Premium packages from real, dated offers | yes | yes | `GET /api/races/:id/offers?level=` |
-| Swap any part of the package, choose number of travellers | yes | – | `POST /api/trips/quote` |
+| Budget / Standard / Premium trip plans from real, dated offers | yes | yes | `GET /api/races/:id/offers?level=` |
+| Swap any part of the plan, choose number of travellers | yes | – | `POST /api/trips/quote` |
 | Every price in your currency plus EUR (ECB rates, offline snapshot) | yes | yes | `GET /api/rates` |
-| Payment: pay now, instalments (only where a partner exists), save-up plan, split | yes | yes | `GET /api/payments/methods`, `POST /api/payments` |
+| Booking step: links to official sellers and partners, each booking a separate contract | yes | – | – |
+| Payment prototype (pay now, instalments, save-up, split) – not used in the public demo | – | yes | `GET /api/payments/methods`, `POST /api/payments` |
 | Adyen Checkout in **test mode** (or a built-in test provider without keys) | – | – | `POST /api/payments` |
 | Pre-trip checklist (EU vs non-EU, season-aware), saved on the device | yes | yes | `GET /api/guides/:code/checklist` |
 | 22 country guides: emergency numbers, SIM, transport, money, phrases; A5 PDF download | yes | yes | `GET /api/guides/:code` |
@@ -25,7 +26,7 @@ Driftora is a portfolio and university project (VIZJA, *Zarządzanie projektem p
 | Beta waitlist | yes | – | `POST /api/waitlist` |
 | Polish and English UI | yes | yes | – |
 
-No real money is ever taken: payments run in test mode only.
+No real money is ever taken. The public web demo does not take payments or sell trips as one package: it shows an estimated cost and links to official sellers, because selling combined travel services requires registration under the Polish package travel act (ustawa o imprezach turystycznych). The payment code is kept only as a test-mode prototype.
 
 ## Architecture
 
