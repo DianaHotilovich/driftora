@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { FormEvent, useState } from 'react';
 import { Top, useApp } from '@/components/App';
-import { DEMO, joinWaitlist } from '@/lib/data';
+import { DEMO, joinWaitlist, WAITLIST_FORM_URL } from '@/lib/data';
 
 export default function Waitlist() {
   const { t, lang } = useApp();
@@ -15,7 +15,7 @@ export default function Waitlist() {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setMsg(t.invalidEmail); return; }
     try {
       const r = await joinWaitlist(email, lang);
-      setMsg(r === 'joined' ? `${t.joined}${DEMO ? ` ${t.demoSaved}` : ''}` : t.already);
+      setMsg(r === 'joined' ? t.joined : t.already);
     } catch {
       setMsg(t.error);
     }
@@ -28,13 +28,21 @@ export default function Waitlist() {
         <div className="step" style={{ marginTop: 32 }}>{t.season}</div>
         <h1 className="hero-title">{t.joinTitle}</h1>
         <p className="muted">{t.joinText}</p>
-        <form onSubmit={submit} className="stack">
-          <label className="field" style={{ color: '#c4cae0' }}>{t.email}
-            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
-          </label>
-          <p className="small muted">{t.waitlistConsent} <Link href="/privacy/" style={{ color: 'var(--pink)' }}>{t.privacy}</Link></p>
-          <button className="btn" type="submit">{t.join}</button>
-        </form>
+        {DEMO ? (
+          <div className="stack">
+            <p className="small muted">{t.waitlistConsent} <Link href="/privacy/" style={{ color: 'var(--pink)' }}>{t.privacy}</Link></p>
+            <a className="btn" href={WAITLIST_FORM_URL} target="_blank" rel="noopener noreferrer">{t.join}</a>
+            <p className="small muted">{t.formNote}</p>
+          </div>
+        ) : (
+          <form onSubmit={submit} className="stack">
+            <label className="field" style={{ color: '#c4cae0' }}>{t.email}
+              <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+            </label>
+            <p className="small muted">{t.waitlistConsent} <Link href="/privacy/" style={{ color: 'var(--pink)' }}>{t.privacy}</Link></p>
+            <button className="btn" type="submit">{t.join}</button>
+          </form>
+        )}
         {msg && <p role="status">{msg}</p>}
       </main>
     </div>

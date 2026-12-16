@@ -12,6 +12,9 @@ import { load, save } from './store';
 const API = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, '');
 export const DEMO = !API;
 
+/** Without the API, sign-ups go to Diana's Microsoft Form, so they are collected in one place (Forms → Excel). */
+export const WAITLIST_FORM_URL = process.env.NEXT_PUBLIC_WAITLIST_FORM_URL || 'https://forms.cloud.microsoft/r/ykB7pYcUbv';
+
 async function api<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${API}/api${path}`, { headers: { 'Content-Type': 'application/json' }, ...init });
   if (!res.ok) {
